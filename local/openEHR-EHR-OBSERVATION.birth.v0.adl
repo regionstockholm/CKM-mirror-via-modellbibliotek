@@ -1,0 +1,683 @@
+archetype (adl_version=1.4; uid=de53d17e-d184-4d33-b8d3-90772a0f348f)
+	openEHR-EHR-OBSERVATION.birth.v0
+
+concept
+	[at0000]
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["pt-br"] = <
+			language = <[ISO_639-1::pt-br]>
+			author = <
+			>
+		>
+	>
+
+description
+	original_author = <
+		["date"] = <"2020-07-04">
+		["name"] = <"Danielle Santos Alves">
+		["organisation"] = <"Federal University of Pernambuco (UFPE)">
+		["email"] = <"dsa3@cin.ufpe.br">
+	>
+	lifecycle_state = <"unmanaged">
+	details = <
+		["pt-br"] = <
+			language = <[ISO_639-1::pt-br]>
+			copyright = <"© openEHR Foundation">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record information about the birth/delivery and all aspects related to the second stage of birth. 
+
+">
+			keywords = <"birth","delivery","second stage of birth","birth outcome","mode of birth","non-viable pregnancy">
+			use = <"This archetype is to record information about the birth/delivery and all aspects related to the second stage of birth. 
+
+The information in this archetype can be used in an obstetric history template or to query information about the birth in the EHR.
+
+Even if the women deliveries a non-viable pregnancy, the information should be recorded here.  These data is about the delivery and not about the viability of the pregnancy. ">
+			misuse = <"This archetype is related only for the delivery time (second stage of birth). To record information about the labour, placenta's detachment, newborn or postpartum, use the others OBSERVATION archetypes.
+
+To record information about the labour, use the appropriated archetype (OBSERVATION.labour).
+
+To record information about the placenta detachment, use OBSERVATION.expulsion_placenta.
+
+To record information about the newborn, use OBSERVATION.newborn.
+
+To record information about the postpartum, use OBSERVATION.postpartum.">
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["references"] = <"Brasil M da S. Atenção Ao Pré-Natal de Baixo Risco. 1a. Brasília - DF: Secretaria de Assistência à Saúde - Departamento de atenção básica; 2013. http://189.28.128.100/dab/docs/portaldab/publicacoes/caderno_32.pdf.
+
+NICE NI for H and CE. Overview | Intrapartum care for healthy women and babies | Guidance | NICE. https://www.nice.org.uk/guidance/cg190. Published 2020. Accessed July 5, 2020.">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"45ba80434aceaf0063766f8cf949c2a9">
+		["build_uid"] = <"380d24f4-d36b-34e2-8551-d6ea87a994aa">
+	>
+
+definition
+	OBSERVATION[at0000] matches {    -- Birth
+		data matches {
+			HISTORY[at0001] matches {    -- History
+				events cardinality matches {0..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {    -- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {    -- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0004] occurrences matches {0..1} matches {    -- Mode of Birth
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0005,    -- Unassisted
+													at0060,    -- Normal/vaginal birth
+													at0006,    -- Vacuum extraction
+													at0007,    -- Vacuum extraction with rotation
+													at0008,    -- Lift-out forceps
+													at0009,    -- Low forceps
+													at0010,    -- High forceps
+													at0011,    -- High forceps with rotation
+													at0012,    -- Caesarean - lower uterine segment
+													at0013]    -- Caesarean - upper uterine segment
+												}
+											}
+										}
+									}
+									ELEMENT[at0014] occurrences matches {0..1} matches {    -- Medical reason
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0017] occurrences matches {0..1} matches {    -- Number of Babies
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|>=0|}
+											}
+										}
+									}
+									ELEMENT[at0018] occurrences matches {0..1} matches {    -- Pregnancy Outcome
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0056,    -- Stillborn
+													at0057,    -- Live born
+													at0058,    -- Multiple birth
+													at0059]    -- Neonatal death
+												}
+											}
+										}
+									}
+									CLUSTER[at0019] occurrences matches {0..1} matches {    -- Non-viable pregnancy
+										items cardinality matches {1..*; unordered} matches {
+											ELEMENT[at0020] occurrences matches {0..1} matches {    -- Classification
+												value matches {
+													DV_CODED_TEXT matches {
+														defining_code matches {
+															[local::
+															at0021,    -- Miscarriages
+															at0022,    -- Terminations
+															at0023]    -- Ectopic pregnancy
+														}
+													}
+												}
+											}
+											ELEMENT[at0024] occurrences matches {0..1} matches {    -- Weight
+												value matches {
+													C_DV_QUANTITY <
+														
+														list = <
+															["1"] = <
+																units = <"gm">
+																magnitude = <|>10.0..<10000.0|>
+																precision = <|0|>
+															>
+														>
+													>
+												}
+											}
+											ELEMENT[at0025] occurrences matches {0..1} matches {    -- Recurrent abortion
+												value matches {
+													DV_BOOLEAN matches {*}
+												}
+											}
+											ELEMENT[at0026] occurrences matches {0..1} matches {    -- Abortion type
+												value matches {
+													DV_TEXT matches {*}
+												}
+											}
+											ELEMENT[at0027] occurrences matches {0..1} matches {    -- Causes
+												value matches {
+													DV_TEXT matches {*}
+												}
+											}
+											ELEMENT[at0028] occurrences matches {0..1} matches {    -- Comments
+												value matches {
+													DV_TEXT matches {*}
+												}
+											}
+										}
+									}
+									ELEMENT[at0029] occurrences matches {0..1} matches {    -- Pain relief method
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0030] occurrences matches {0..1} matches {    -- Date/Time of Birth
+										value matches {
+											DV_DATE_TIME matches {*}
+										}
+									}
+									ELEMENT[at0031] occurrences matches {0..1} matches {    -- Place of Birth Category
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0032,    -- Home birth
+													at0033,    -- Birth Centre (free-standing)
+													at0034,    -- Birth Centre (Hospital)
+													at0035,    -- Hospital Delivery Suite
+													at0036,    -- Hospital Operating Theatre
+													at0037]    -- In Transit
+												}
+											}
+										}
+									}
+									ELEMENT[at0038] occurrences matches {0..1} matches {    -- Specific Place of Birth
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0039] occurrences matches {0..1} matches {    -- Woman's position
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0040] occurrences matches {0..1} matches {    -- Security of birth
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0041,    -- Secure
+													at0042]    -- Insecure
+												}
+											}
+										}
+									}
+									allow_archetype CLUSTER[at0051] occurrences matches {0..*} matches {    -- Birth companion facilitors
+										include
+											archetype_id/value matches {/.*|openEHR-EHR-CLUSTER\.birth_companion_facilitators\.v0/}
+									}
+									ELEMENT[at0052] occurrences matches {0..1} matches {    -- Duration of the birth
+										value matches {
+											DV_DURATION matches {*}
+										}
+									}
+									ELEMENT[at0053] occurrences matches {0..1} matches {    -- Description of the birth
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0054] matches {    -- Item tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0055] occurrences matches {0..*} matches {    -- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Birth">
+					description = <"Birth">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Mode of Birth">
+					description = <"Method by which the baby was delivered.">
+					comment = <"Value set from AIHW.">
+				>
+				["at0005"] = <
+					text = <"Unassisted">
+					description = <"Normal, non-instrumental vaginal delivery not assisted by a qualified professional.">
+				>
+				["at0006"] = <
+					text = <"Vacuum extraction">
+					description = <"Vaginal delivery assisted by the use of vacuum extraction.">
+				>
+				["at0007"] = <
+					text = <"Vacuum extraction with rotation">
+					description = <"Vaginal delivery assisted by the use of vacuum extraction.">
+				>
+				["at0008"] = <
+					text = <"Lift-out forceps">
+					description = <"Vaginal delivery assisted by the use of lift-out forceps.">
+				>
+				["at0009"] = <
+					text = <"Low forceps">
+					description = <"Vaginal delivery assisted by the use of low forceps.">
+				>
+				["at0010"] = <
+					text = <"High forceps">
+					description = <"Vaginal delivery assisted by the use of high forceps.">
+				>
+				["at0011"] = <
+					text = <"High forceps with rotation">
+					description = <"Vaginal delivery assisted by the use of high forceps with rotation.">
+				>
+				["at0012"] = <
+					text = <"Caesarean - lower uterine segment">
+					description = <"Surgical delivery by a transverse approach in the lower uterine segment (LUSCS).">
+				>
+				["at0013"] = <
+					text = <"Caesarean - upper uterine segment">
+					description = <"Surgical delivery by an approach in the upper uterine segment.">
+				>
+				["at0014"] = <
+					text = <"Medical reason">
+					description = <"To record the medical reason for the choice of the mode of birth.">
+				>
+				["at0017"] = <
+					text = <"Number of Babies">
+					description = <"Number of fetuses identified in uterus.">
+				>
+				["at0018"] = <
+					text = <"Pregnancy Outcome">
+					description = <"Outcome of the pregnancy as a whole.">
+					comment = <"Coding of the Pregnancy Outcome with a terminology is desirable, where possible. 
+For example, 'stillbirth', 'live birth', 'multiple birth' and 'neonatla death'.
+If individual fetuses have been identified, record this information using the 'Individual Outcome' data element at newborn archetype. This data element is not to be recorded if 'Individual Outcome' is recorded.">
+				>
+				["at0019"] = <
+					text = <"Non-viable pregnancy">
+					description = <"Details about a non-viable pregnancy outcome.">
+				>
+				["at0020"] = <
+					text = <"Classification">
+					description = <"Classification for non-viable pregnancy.">
+				>
+				["at0021"] = <
+					text = <"Miscarriages">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"Terminations">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"Ectopic pregnancy">
+					description = <"">
+				>
+				["at0024"] = <
+					text = <"Weight">
+					description = <"Weight of the fetus in a non-viable pregnancy.">
+				>
+				["at0025"] = <
+					text = <"Recurrent abortion">
+					description = <"To record if the woman has recurrent abortion.">
+				>
+				["at0026"] = <
+					text = <"Abortion type">
+					description = <"To record the type of the abortion.">
+					comment = <"Coding with a terminology is desirable, where possible. ">
+				>
+				["at0027"] = <
+					text = <"Causes">
+					description = <"To record details about the abortion causes.">
+					comment = <"Coding with a terminology is desirable, where possible. ">
+				>
+				["at0028"] = <
+					text = <"Comments">
+					description = <"Additional narrative about the non-viable pregnancy, not captured in other fields.">
+				>
+				["at0029"] = <
+					text = <"Pain relief method">
+					description = <"">
+				>
+				["at0030"] = <
+					text = <"Date/Time of Birth">
+					description = <"Date and time of birth.">
+				>
+				["at0031"] = <
+					text = <"Place of Birth Category">
+					description = <"The category of the physical location where the birth occurred.">
+				>
+				["at0032"] = <
+					text = <"Home birth">
+					description = <"Baby born at a private home.">
+				>
+				["at0033"] = <
+					text = <"Birth Centre (free-standing)">
+					description = <"Baby born in a birth centre not associated with a hospital.">
+				>
+				["at0034"] = <
+					text = <"Birth Centre (Hospital)">
+					description = <"Baby born in a birth centre associated with a hospital.">
+				>
+				["at0035"] = <
+					text = <"Hospital Delivery Suite">
+					description = <"Baby born in a hospital delivery suite or labour ward.">
+				>
+				["at0036"] = <
+					text = <"Hospital Operating Theatre">
+					description = <"Baby born in a hospital operating theatre.">
+				>
+				["at0037"] = <
+					text = <"In Transit">
+					description = <"Baby born in transit to a healthcare facility.">
+				>
+				["at0038"] = <
+					text = <"Specific Place of Birth">
+					description = <"The actual physical location where the birth occurred.">
+					comment = <"For example, the name of an institution or an address.">
+				>
+				["at0039"] = <
+					text = <"Woman's position">
+					description = <"Description of mother's position during the birth.">
+					comment = <"Coding with a terminology is desirable, where possible. ">
+				>
+				["at0040"] = <
+					text = <"Security of birth">
+					description = <"To record the safety conditions that the birth was performed.">
+				>
+				["at0041"] = <
+					text = <"Secure">
+					description = <"When the birth was performed in a secure place/way.">
+				>
+				["at0042"] = <
+					text = <"Insecure">
+					description = <"When the birth was performed in an insecure place/way.">
+				>
+				["at0051"] = <
+					text = <"Birth companion facilitors">
+					description = <"">
+				>
+				["at0052"] = <
+					text = <"Duration of the birth">
+					description = <"To record the duration of the birth.">
+					comment = <"This informations is related only for the delivery time (second stage of birth). To record the duration of the first stage, use EVALUATION.Labour archetype.">
+				>
+				["at0053"] = <
+					text = <"Description of the birth">
+					description = <"To record any relevant information about the birth/delivery.">
+				>
+				["at0054"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0055"] = <
+					text = <"Extension">
+					description = <"">
+				>
+				["at0056"] = <
+					text = <"Stillborn">
+					description = <"The outcome of the birth is a stillborn baby.">
+				>
+				["at0057"] = <
+					text = <"Live born">
+					description = <"The outcome of the birth is a live born.">
+				>
+				["at0058"] = <
+					text = <"Multiple birth">
+					description = <"The outcome of the birth is a multiple birth.">
+				>
+				["at0059"] = <
+					text = <"Neonatal death">
+					description = <"The outcome of the birth is a neonatal death.">
+				>
+				["at0060"] = <
+					text = <"Normal/vaginal birth">
+					description = <"Normal, non-instrumental vaginal delivery.">
+				>
+			>
+		>
+		["pt-br"] = <
+			items = <
+				["at0000"] = <
+					text = <"Parto">
+					description = <"*Birth (en)">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Qualquer evento">
+					description = <"">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Modo de parto">
+					description = <"*Method by which the baby was delivered. (en)">
+					comment = <"*Value set from AIHW. (en)">
+				>
+				["at0005"] = <
+					text = <"Dessastido">
+					description = <"Parto vaginal normal não instrumental não assistido por profissional qualificado.">
+				>
+				["at0006"] = <
+					text = <"Vácuo extrator">
+					description = <"Parto vaginal assistido pelo uso de extração a vácuo.">
+				>
+				["at0007"] = <
+					text = <"Extração de vácuo com rotação">
+					description = <"Parto vaginal assistido pelo uso de extração a vácuo com rotação.">
+				>
+				["at0008"] = <
+					text = <"Fórceps de levantamento">
+					description = <"Parto vaginal auxiliado pelo uso de fórceps elevador.">
+				>
+				["at0009"] = <
+					text = <"Fórceps baixo">
+					description = <"Parto vaginal assistido pelo uso de fórceps baixa.">
+				>
+				["at0010"] = <
+					text = <"Forceps alto">
+					description = <"Parto vaginal assistido pelo uso de fórceps alto.">
+				>
+				["at0011"] = <
+					text = <"Fórceps alto com rotação">
+					description = <"Parto vaginal assistido com uso de fórceps alto com rotação.">
+				>
+				["at0012"] = <
+					text = <"Cesariana - segmento uterino inferior">
+					description = <"Parto cirúrgico por abordagem transversa no segmento uterino inferior.">
+				>
+				["at0013"] = <
+					text = <"Cesariana - segmento uterino superior">
+					description = <"Parto cirúrgico por abordagem no segmento uterino superior.">
+				>
+				["at0014"] = <
+					text = <"Razão médica">
+					description = <"*To record the medical reason for the choice of the mode of birth. (en)">
+				>
+				["at0017"] = <
+					text = <"Número de bebês">
+					description = <"*Number of fetuses identified in uterus. (en)">
+				>
+				["at0018"] = <
+					text = <"Resultado da gestação">
+					description = <"*Outcome of the pregnancy as a whole. (en)">
+					comment = <"*Coding of the Pregnancy Outcome with a terminology is desirable, where possible. 
+For example, 'stillbirth', 'live birth', 'multiple birth' and 'neonatla death'.
+If individual fetuses have been identified, record this information using the 'Individual Outcome' data element at newborn archetype. This data element is not to be recorded if 'Individual Outcome' is recorded. (en)">
+				>
+				["at0019"] = <
+					text = <"Gravidez não-viável">
+					description = <"*Details about a non-viable pregnancy outcome. (en)">
+				>
+				["at0020"] = <
+					text = <"Classificação">
+					description = <"*Classification for non-viable pregnancy. (en)">
+				>
+				["at0021"] = <
+					text = <"Aborto espontâneo">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"Aborto induzido">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"Gravidez ectópica">
+					description = <"">
+				>
+				["at0024"] = <
+					text = <"Peso">
+					description = <"*Weight of the fetus in a non-viable pregnancy. (en)">
+				>
+				["at0025"] = <
+					text = <"Aborto recorrente">
+					description = <"*To record if the woman has recurrent abortion. (en)">
+				>
+				["at0026"] = <
+					text = <"Tipo de abortamento">
+					description = <"*To record the type of the abortion. (en)">
+					comment = <"*Coding with a terminology is desirable, where possible.  (en)">
+				>
+				["at0027"] = <
+					text = <"Causas">
+					description = <"*To record details about the abortion causes. (en)">
+					comment = <"*Coding with a terminology is desirable, where possible.  (en)">
+				>
+				["at0028"] = <
+					text = <"Comentários">
+					description = <"*Additional narrative about the non-viable pregnancy, not captured in other fields. (en)">
+				>
+				["at0029"] = <
+					text = <"Método de alívio da dor">
+					description = <"">
+				>
+				["at0030"] = <
+					text = <"Data/Hora do parto">
+					description = <"*Date and time of birth. (en)">
+				>
+				["at0031"] = <
+					text = <"Categoria do local do parto">
+					description = <"*The category of the physical location where the birth occurred. (en)">
+				>
+				["at0032"] = <
+					text = <"Parto domiciliar">
+					description = <"Bebê nascido em casa particular.">
+				>
+				["at0033"] = <
+					text = <"Centro de Parto (independente)">
+					description = <"Bebê nascido em centro de parto não associado a hospital.">
+				>
+				["at0034"] = <
+					text = <"Centro de parto (Hospital)">
+					description = <"Bebê nascido em um centro de parto associado a um hospital.">
+				>
+				["at0035"] = <
+					text = <"Suíte de parto hospitalar">
+					description = <"Bebê nascido em uma sala de parto de hospital ou sala de parto.">
+				>
+				["at0036"] = <
+					text = <"Centro cirúrgico hospitalar">
+					description = <"Bebê nascido em uma sala de cirurgia hospitalar.">
+				>
+				["at0037"] = <
+					text = <"Em trânsito">
+					description = <"Bebê nascido em trânsito para uma unidade de saúde.">
+				>
+				["at0038"] = <
+					text = <"Local específico do parto">
+					description = <"*The actual physical location where the birth occurred. (en)">
+					comment = <"*For example, the name of an institution or an address. (en)">
+				>
+				["at0039"] = <
+					text = <"Posição da mulher">
+					description = <"*Description of mother's position during the birth. (en)">
+					comment = <"*Coding with a terminology is desirable, where possible.  (en)">
+				>
+				["at0040"] = <
+					text = <"Segurança do parto">
+					description = <"*To record the safety conditions that the birth was performed. (en)">
+				>
+				["at0041"] = <
+					text = <"Seguro">
+					description = <"Quando o parto foi realizado em local / meio seguro.">
+				>
+				["at0042"] = <
+					text = <"Inseguro">
+					description = <"Quando o parto foi realizado em local / meio inseguro.">
+				>
+				["at0051"] = <
+					text = <"Acompanhante de parto">
+					description = <"">
+				>
+				["at0052"] = <
+					text = <"Duração do parto">
+					description = <"*To record the duration of the birth. (en)">
+					comment = <"*This informations is related only for the delivery time (second stage of birth). To record the duration of the first stage, use EVALUATION.Labour archetype. (en)">
+				>
+				["at0053"] = <
+					text = <"Descrição do parto">
+					description = <"*To record any relevant information about the birth/delivery. (en)">
+				>
+				["at0054"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0055"] = <
+					text = <"Extensão do parto">
+					description = <"">
+				>
+				["at0056"] = <
+					text = <"Natimorto">
+					description = <"O resultado do nascimento é um bebê natimorto.">
+				>
+				["at0057"] = <
+					text = <"Nascido vivo">
+					description = <"O resultado do nascimento é um nascido vivo.">
+				>
+				["at0058"] = <
+					text = <"Nascimento múltiplo">
+					description = <"O resultado do nascimento é um nascimento múltiplo.">
+				>
+				["at0059"] = <
+					text = <"Morte neonatal">
+					description = <"O resultado do nascimento é uma morte neonatal.">
+				>
+				["at0060"] = <
+					text = <"Parto normal/vaginal">
+					description = <"Parto vaginal normal não instrumental.">
+				>
+			>
+		>
+	>
