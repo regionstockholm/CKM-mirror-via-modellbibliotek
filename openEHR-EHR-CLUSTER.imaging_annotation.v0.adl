@@ -1,0 +1,122 @@
+archetype (adl_version=1.4; uid=1afec0fd-dd6e-44fc-a5c3-f1b40ee87eb9)
+	openEHR-EHR-CLUSTER.imaging_annotation.v0
+
+concept
+	[at0000]
+
+language
+	original_language = <[ISO_639-1::sv]>
+	translations = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			author = <
+			>
+		>
+	>
+
+description
+	original_author = <
+		["date"] = <"2026-12-15">
+	>
+	lifecycle_state = <"unmanaged">
+	details = <
+		["sv"] = <
+			language = <[ISO_639-1::sv]>
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			copyright = <"© openEHR Foundation">
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"2d5e7a93023e4e943f428cb4007e6321">
+		["build_uid"] = <"822923b5-e747-394f-8076-6d1daa29dcb7">
+	>
+
+definition
+	CLUSTER[at0000] occurrences matches {0..1} matches {    -- Bildmarkering
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] matches {    -- Bildidentifierare
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0002] matches {    -- Bildversion
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0003] matches {    -- Markeringsdata
+				value matches {
+					DV_PARSABLE matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {    -- Kommentar
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["sv"] = <
+			items = <
+				["at0000"] = <
+					text = <"Bildmarkering">
+					description = <"Grafisk representation av ett kliniskt fynd med hjälp av tvådimensionella koordinater.">
+					comment = <"Används för att lagra information som behövs för att återskapa en grafisk markering.">
+				>
+				["at0001"] = <
+					text = <"Bildidentifierare">
+					description = <"Identifierare för den bild som används för en grafisk markering.">
+				>
+				["at0002"] = <
+					text = <"Bildversion">
+					description = <"Version av den bild som används för grafisk markering.">
+				>
+				["at0003"] = <
+					text = <"Markeringsdata">
+					description = <"Maskinläsbar data som representerar en grafisk markering på en bild.">
+					comment = <"Innehåller strukturerade data som behövs för att återskapa en grafisk markering.
+">
+				>
+				["at0004"] = <
+					text = <"Kommentar">
+					description = <"">
+				>
+			>
+		>
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Imaging annotation">
+					description = <"Graphical representation of a clinical finding on an image using two-dimensional coordinates.">
+					comment = <"Used to store information required to reproduce a graphical annotation.">
+				>
+				["at0001"] = <
+					text = <"Image identifier">
+					description = <"Identifier of the image used for a graphical annotation.">
+				>
+				["at0002"] = <
+					text = <"Image version">
+					description = <"Version of the image used for graphic annotation.">
+				>
+				["at0003"] = <
+					text = <"Annotation data">
+					description = <"Machine-readable data representing the graphical annotation on an image.">
+					comment = <"Contains structured data required to reproduce graphical annotation.">
+				>
+				["at0004"] = <
+					text = <"Comment">
+					description = <"">
+				>
+			>
+		>
+	>
