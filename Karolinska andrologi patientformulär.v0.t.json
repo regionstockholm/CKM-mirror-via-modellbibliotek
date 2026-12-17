@@ -19,9 +19,9 @@
       "original_namespace" : "",
       "original_publisher" : "",
       "custodian_namespace" : "",
-      "sem_ver" : "1.0.0-alpha.12",
-      "build_uid" : "5c180de4-bdc0-4805-8e64-2c08f0e9fb6f",
-      "MD5-CAM-1.0.1" : "8f096ac465c4d0f6c5130ecaa9147649",
+      "sem_ver" : "1.0.0-alpha.13",
+      "build_uid" : "6193a34b-b996-48e8-823d-4b7659a4a766",
+      "MD5-CAM-1.0.1" : "710cb4b58ed63d1254a2da8be3e6e775",
       "PARENT:MD5-CAM-1.0.1" : "782C49493E523506E8C34B7C5CF7B761"
     },
     "details" : {
@@ -506,12 +506,43 @@
             "rmAttributeName" : "value",
             "children" : [ {
               "@type" : "C_COMPLEX_OBJECT",
-              "rmTypeName" : "DV_TEXT",
+              "rmTypeName" : "DV_CODED_TEXT",
+              "occurrences" : "1..1",
               "defaultValue" : {
-                "value" : "Sperma",
-                "@type" : "DV_TEXT"
+                "defining_code" : {
+                  "terminology_id" : {
+                    "value" : "local_terms_4",
+                    "@type" : "TERMINOLOGY_ID"
+                  },
+                  "code_string" : "1",
+                  "@type" : "CODE_PHRASE"
+                },
+                "value" : "Spermaprov",
+                "@type" : "DV_CODED_TEXT"
               },
-              "attributes" : [ ],
+              "attributes" : [ {
+                "@type" : "C_ATTRIBUTE",
+                "rmAttributeName" : "defining_code",
+                "children" : [ {
+                  "@type" : "C_TERMINOLOGY_CODE",
+                  "rmTypeName" : "TERMINOLOGY_CODE",
+                  "occurrences" : "0..1",
+                  "terminologyId" : {
+                    "value" : "local_terms_4"
+                  },
+                  "constraint" : [ ],
+                  "selectedTerminologies" : [ "local_terms_4" ],
+                  "includedExternalTerminologyCodes" : [ {
+                    "terminologyId" : "local_terms_4",
+                    "code" : "1",
+                    "value" : "Spermaprov"
+                  }, {
+                    "terminologyId" : "local_terms_4",
+                    "code" : "2",
+                    "value" : "Urinprov"
+                  } ]
+                } ]
+              } ],
               "attributeTuples" : [ ]
             } ]
           } ],
@@ -739,45 +770,8 @@
             "rmAttributeName" : "value",
             "children" : [ {
               "@type" : "C_COMPLEX_OBJECT",
-              "rmTypeName" : "DV_INTERVAL<DV_DATE_TIME>",
-              "attributes" : [ {
-                "@type" : "C_ATTRIBUTE",
-                "rmAttributeName" : "lower",
-                "children" : [ {
-                  "@type" : "C_COMPLEX_OBJECT",
-                  "rmTypeName" : "DV_DATE_TIME",
-                  "occurrences" : "0..1",
-                  "attributes" : [ {
-                    "@type" : "C_ATTRIBUTE",
-                    "rmAttributeName" : "value",
-                    "children" : [ {
-                      "@type" : "C_DATE_TIME",
-                      "rmTypeName" : "DATE_TIME",
-                      "patternedConstraint" : "yyyy-mm-ddThh:XX:XX",
-                      "constraint" : [ ]
-                    } ]
-                  } ],
-                  "attributeTuples" : [ ]
-                } ]
-              }, {
-                "@type" : "C_ATTRIBUTE",
-                "rmAttributeName" : "upper",
-                "children" : [ {
-                  "@type" : "C_COMPLEX_OBJECT",
-                  "rmTypeName" : "DV_DATE_TIME",
-                  "attributes" : [ {
-                    "@type" : "C_ATTRIBUTE",
-                    "rmAttributeName" : "value",
-                    "children" : [ {
-                      "@type" : "C_DATE_TIME",
-                      "rmTypeName" : "DATE_TIME",
-                      "patternedConstraint" : "yyyy-mm-ddThh:XX:XX",
-                      "constraint" : [ ]
-                    } ]
-                  } ],
-                  "attributeTuples" : [ ]
-                } ]
-              } ],
+              "rmTypeName" : "DV_DATE_TIME",
+              "attributes" : [ ],
               "attributeTuples" : [ ]
             } ]
           } ],
@@ -1093,13 +1087,6 @@
             "code" : "at0079.1",
             "text" : "Fullständigt uppsamlat?",
             "description" : "Fritextbeskrivning av provtagningen."
-          },
-          "at0008.1" : {
-            "@type" : "ARCHETYPE_TERM",
-            "code" : "at0008.1",
-            "text" : "Antal dagar sedan senaste utlösning",
-            "description" : "Den kontext i vilken provet togs.",
-            "comment" : "Exempel: fastande, full urinblåsa, sterilt fält. Alternativt specialinstruktioner avseende hanteringen av provet eller omedelbar beredning av provet såsom \"centrifugera vid mottagande\". Det här dataelementet kan även användas för att dokumentera olika typer av kända avvikelser vid provtagning eller hanteringsinstruktioner såsom exempelvis att patienten inte hade fastat trots att det uttryckligen hade begärts. Kodning av provtagningskontexten till en terminologi är att föredra i de fall det är möjligt. \r\n\r\nOm den här arketypen används i en annan arketyp av typen INSTRUCTION kommer kontexten att återspegla de avsedda eller önskade förhållandena under provtagningen.\r\n\r\nOm den arketypen används för att representera ett steg i en arketyp av typen ACTION som härrör till att provtagningen utförs eller slutförs kommer kontexten att återspegla de förhållanden som fanns vid provtagningen och detta kan även kopieras till elementet \"Möjliga felkällor\" i arketypen OBSERVATION.laboratory_test_result archetype.\r\n"
           },
           "at0067.1" : {
             "@type" : "ARCHETYPE_TERM",
